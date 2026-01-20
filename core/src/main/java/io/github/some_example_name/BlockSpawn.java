@@ -24,8 +24,8 @@ public class BlockSpawn {
         blocks = new Array<>();
         random = new Random();
 
-        spawnTimer = 0f;
-        spawnInterval = 2.2f;
+        spawnTimer = random.nextFloat() * spawnInterval;
+        spawnInterval = 1.5f + random.nextFloat() * 2.5f;
     }
 
     public void update(float speed, float delta) {
@@ -59,6 +59,17 @@ public class BlockSpawn {
         }
     }
 
+    public void moveOnly(float speed, float delta) {
+        for (int i = blocks.size - 1; i >= 0; i--) {
+            BlockObstacle b = blocks.get(i);
+            b.update(speed, delta);
+
+            if (b.isOutOfScreen()) {
+                blocks.removeIndex(i);
+            }
+        }
+    }
+
     public Array<BlockObstacle> getBlocks() {
         return blocks;
     }
@@ -66,6 +77,6 @@ public class BlockSpawn {
     public void reset() {
         blocks.clear();
         spawnTimer = 0f;
-        spawnInterval = 2.2f;
+        spawnInterval = 1.5f + random.nextFloat() * 2.5f;
     }
 }

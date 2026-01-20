@@ -14,6 +14,10 @@ public class BlockObstacle {
         this.y = y;
         this.size = size;
     }
+    public float getTopY()
+    {
+        return y + size;
+    }
 
     public void update(float speed, float delta) {
         x -= speed * delta;

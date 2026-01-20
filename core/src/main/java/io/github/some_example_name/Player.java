@@ -10,12 +10,15 @@ public class Player {
 
     private float velocityY;
     private float gravity = -1600f;
-    private float jumpPower = 650f;
+    private float jumpPower = 780f;
 
     private float groundY;
     private boolean dead;
+    private float rotation;
+    private float rotationSpeed = 450f;
+    private boolean onGround;
 
-    public Player(Texture texture, float startX, float groundHeight) {
+public Player(Texture texture, float startX, float groundHeight) {
         this.texture = texture;
         this.x = startX;
         this.w = 80;
@@ -26,26 +29,59 @@ public class Player {
 
         this.dead = false;
         this.velocityY = 0;
+        rotation = 0f;
+        onGround = true;
     }
 
     public void update(float delta) {
         if (dead) return;
 
+        onGround = false;
+
         velocityY += gravity * delta;
         y += velocityY * delta;
 
-        if (y < groundY) {
+        if (y <= groundY) {
             y = groundY;
             velocityY = 0;
+            onGround = true;
+        }
+
+        if (!onGround) {
+            rotation += rotationSpeed * delta;
+        } else {
+            rotation = 0f;
         }
     }
 
     public void jump() {
         if (dead) return;
 
-        if (y <= groundY + 1) {
+        if (onGround) {
             velocityY = jumpPower;
+            onGround = false;
         }
+    }
+
+    public float getVelocityY()
+    {
+        return velocityY;
+    }
+
+    public void landOn(float platformTopY)
+    {
+        y = platformTopY;
+        velocityY = 0;
+        onGround = true;
+    }
+    public float getBottom()
+    {
+        return y;
+    }
+
+    public float getRotation()
+    {
+        return rotation;
     }
 
     public Rectangle hitbox() {
